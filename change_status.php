@@ -3,6 +3,12 @@
 
 include('dbConnect.php');
 
+session_start();
+if (!isset($_SESSION['aid'])) {
+    header('location:admin_login.php');
+    exit;
+}
+
 if(isset($_REQUEST['status'])){
     $status = $_REQUEST['status'];
     $id = $_REQUEST['id'];
